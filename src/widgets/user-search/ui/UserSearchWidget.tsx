@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { GitHubUser, UserCard } from "@/entities/user";
+import { GitHubUser, UserCard, UserCardSkeleton } from "@/entities/user";
 import { searchUser, SearchForm } from "@/features/search-user";
-import { Spinner } from "@/shared";
 
 export function UserSearchWidget() {
   const [user, setUser] = useState<GitHubUser | null>(null);
@@ -32,11 +31,7 @@ export function UserSearchWidget() {
     <div className="flex w-full flex-col items-center gap-6">
       <SearchForm onSearch={handleSearch} loading={loading} />
 
-      {loading && (
-        <div className="flex items-center justify-center py-12">
-          <Spinner />
-        </div>
-      )}
+      {loading && <UserCardSkeleton />}
 
       {!loading && !searched && (
         <p className="py-12 text-gray-500">GitHub 사용자명을 검색하세요</p>
